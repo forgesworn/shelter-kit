@@ -6,6 +6,8 @@
 > content-addressed Blossom store, factored out so storage policy is not
 > coupled to one network listener or UI.
 
+Needs: Rust 1.89+. The product you build supplies the network listener, so the internet or a LAN only if you add one. No money; upload authorisation uses Nostr-signed events.
+
 It is a library, not a daemon: a product supplies the listener, transport and
 user experience (Tor, direct HTTPS, or another adapter), and shelter-kit
 supplies the unbound Axum router, BUD authorisation, streaming

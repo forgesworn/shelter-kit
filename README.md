@@ -4,6 +4,8 @@ Shelter Kit is the shared Rust core for applications that need a secure,
 content-addressed Blossom store without coupling storage policy to one network
 listener or product UI.
 
+**Needs:** Rust 1.89+. The product you build supplies the network listener, so the internet or a LAN only if you add one. No money; upload authorisation uses Nostr-signed events.
+
 It is deliberately a library, not a daemon.  A product supplies the listener,
 transport and user experience; Shelter Kit supplies the unbound Axum router,
 BUD authorisation, streaming content-addressed store, retention policy,
