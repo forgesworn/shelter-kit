@@ -1529,6 +1529,7 @@ fn extension_for(content_type: &str) -> &'static str {
         "application/json" => "json",
         "text/markdown" => "md",
         "text/plain" => "txt",
+        "application/vnd.android.package-archive" => "apk",
         _ => "bin",
     }
 }
@@ -1741,6 +1742,16 @@ mod tests {
     use nostr::prelude::{EventBuilder, FinalizeEvent, Keys, Kind, Tag, Timestamp};
     use std::sync::Mutex;
     use tower::ServiceExt;
+
+    #[test]
+    fn descriptor_extension_covers_android_packages() {
+        // Publishers such as zsp compare the descriptor URL with
+        // `<server>/<sha256>.<ext>`, so an APK described as `.bin` is refused
+        // as a URL mismatch.
+        assert_eq!(extension_for("application/vnd.android.package-archive"), "apk");
+        assert_eq!(extension_for("image/png; charset=binary"), "png");
+        assert_eq!(extension_for("application/octet-stream"), "bin");
+    }
 
     fn upload_authorization(hash: &str, created_at: u64) -> String {
         operation_authorization(hash, created_at, "upload")
