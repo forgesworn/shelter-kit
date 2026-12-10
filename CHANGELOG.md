@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.2 - 2026-12-10
+
+- Describe an uploaded Android package (`application/vnd.android.package-archive`)
+  as `<sha256>.apk` in its blob descriptor instead of `<sha256>.bin`. zsp
+  compares the descriptor URL with the one it expects and refused the upload.
+  Serving is unchanged: any suffix after the hash still resolves, so URLs
+  issued as `.bin` keep working. No schema or public API change.
+- Move `serde_json` to 1.0.157 in the lockfile for RUSTSEC-2026-0659, -0649
+  and -0650.
+
 ## 0.6.1 - 2026-11-17
 
 - Serve owner-declared HTML, XML and `+xml` types (including SVG and XHTML)
