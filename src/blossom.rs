@@ -1748,7 +1748,10 @@ mod tests {
         // Publishers such as zsp compare the descriptor URL with
         // `<server>/<sha256>.<ext>`, so an APK described as `.bin` is refused
         // as a URL mismatch.
-        assert_eq!(extension_for("application/vnd.android.package-archive"), "apk");
+        assert_eq!(
+            extension_for("application/vnd.android.package-archive"),
+            "apk"
+        );
         assert_eq!(extension_for("image/png; charset=binary"), "png");
         assert_eq!(extension_for("application/octet-stream"), "bin");
     }
