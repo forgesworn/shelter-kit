@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.3 - 2026-12-14
+
+- Refuse more special-purpose IPv6 addresses when resolving a direct HTTPS
+  mirror origin: the IETF protocol assignments block `2001::/23` (Teredo,
+  benchmarking `2001:2::/48` and others), 6to4 `2002::/16` and the
+  documentation prefix `3fff::/20` (RFC 9637). No schema or public API change.
+
 ## 0.6.2 - 2026-12-10
 
 - Describe an uploaded Android package (`application/vnd.android.package-archive`)
