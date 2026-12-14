@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.3 - 2026-12-14
 
 - Refuse more special-purpose IPv6 addresses when resolving a direct HTTPS
   mirror origin: the IETF protocol assignments block `2001::/23` (Teredo,
