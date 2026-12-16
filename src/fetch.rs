@@ -275,9 +275,14 @@ fn is_public_ipv6(address: Ipv6Addr) -> bool {
         return is_public_ipv4(mapped);
     }
     let segments = address.segments();
-    // Current globally routed unicast space is 2000::/3.  Keep the adapter
-    // conservative and separately reject the documentation prefix.
-    (segments[0] & 0xe000) == 0x2000 && !(segments[0] == 0x2001 && segments[1] == 0x0db8)
+    // Current globally routed unicast space is 2000::/3.  Conservatively
+    // exclude the IETF protocol assignments block 2001::/23 (Teredo,
+    // benchmarking and others), 6to4 2002::/16 and the documentation
+    // prefixes 2001:db8::/32 and 3fff::/20.
+    (segments[0] & 0xe000) == 0x2000
+        && !(segments[0] == 0x2001 && (segments[1] < 0x0200 || segments[1] == 0x0db8))
+        && segments[0] != 0x2002
+        && !(segments[0] == 0x3fff && segments[1] < 0x1000)
 }
 
 /// HTTP fetcher that speaks only through a loopback `socks5h://` proxy.
@@ -458,6 +463,26 @@ mod tests {
             "ff02::1",
         ] {
             assert!(!is_public_ip(address.parse().unwrap()), "{address}");
+        }
+    }
+
+    #[test]
+    fn direct_dns_refuses_special_purpose_ipv6_ranges() {
+        for address in [
+            "2001:0000::1",     // Teredo
+            "2001:0001::1",     // IETF protocol assignments, 2001::/23
+            "2001:0002::1",     // benchmarking, 2001:2::/48
+            "2001:01ff::1",     // end of 2001::/23
+            "2002:7f00:1::1",   // 6to4 with embedded loopback IPv4
+            "2002:a00:1::1",    // 6to4 with embedded private IPv4
+            "2002:c0a8:101::1", // 6to4 with embedded 192.168.1.1
+            "3fff::1",          // documentation, 3fff::/20
+            "3fff:0fff::1",     // end of 3fff::/20
+        ] {
+            assert!(!is_public_ip(address.parse().unwrap()), "{address}");
+        }
+        for address in ["2001:0200::1", "2001:2000::1", "2003::1", "3fff:1000::1"] {
+            assert!(is_public_ip(address.parse().unwrap()), "{address}");
         }
     }
 

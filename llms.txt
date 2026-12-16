@@ -6,12 +6,20 @@
 > content-addressed Blossom store, factored out so storage policy is not
 > coupled to one network listener or UI.
 
+Needs: Rust 1.89+. The product you build supplies the network listener, so the internet or a LAN only if you add one. No money; upload authorisation uses Nostr-signed events.
+
 It is a library, not a daemon: a product supplies the listener, transport and
 user experience (Tor, direct HTTPS, or another adapter), and shelter-kit
 supplies the unbound Axum router, BUD authorisation, streaming
 content-addressed store, retention policy, and verified mirror/repair path.
 Wildbloom Node and Bothy are separate products built on the same core because
 publishing and private shelter have different consent and failure modes.
+
+## ForgeSworn ecosystem
+
+- [ForgeSworn library guide](https://forgesworn.dev/llms.txt): Find related libraries, tools and integration guides by task and runtime.
+- [ForgeSworn on GitHub](https://github.com/forgesworn): Browse the organisation’s public repositories.
+- [Project source](https://github.com/forgesworn/shelter-kit): Canonical source repository, documentation and release information.
 
 ## Getting Started
 

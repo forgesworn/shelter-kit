@@ -4,6 +4,8 @@ Shelter Kit is the shared Rust core for applications that need a secure,
 content-addressed Blossom store without coupling storage policy to one network
 listener or product UI.
 
+**Needs:** Rust 1.89+. The product you build supplies the network listener, so the internet or a LAN only if you add one. No money; upload authorisation uses Nostr-signed events.
+
 It is deliberately a library, not a daemon.  A product supplies the listener,
 transport and user experience; Shelter Kit supplies the unbound Axum router,
 BUD authorisation, streaming content-addressed store, retention policy,
@@ -28,6 +30,11 @@ Version 0.6.0 moves to `rusqlite` 0.41 and its bundled SQLite 3.54 for
 RUSTSEC-2026-0459. A build links only one bundled SQLite, so a product that
 also depends on `rusqlite` must move to 0.41 at the same time. The minimum
 Rust version is 1.89.
+
+Version 0.6.1 forces HTML, XML and `+xml` blobs (including SVG and XHTML)
+to download as opaque attachments even when an owner uploaded them. Every
+successful blob response has `nosniff`; passive owner media keeps its MIME
+type, and file bytes, hashes, descriptors, HEAD and byte ranges are unchanged.
 
 Wildbloom and Bothy remain separate products because publishing and private
 shelter have different consent and failure modes.  They can use the same core:
