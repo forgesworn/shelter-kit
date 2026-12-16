@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.6.3 - 2026-12-14
+
+- Refuse more special-purpose IPv6 addresses when resolving a direct HTTPS
+  mirror origin: the IETF protocol assignments block `2001::/23` (Teredo,
+  benchmarking `2001:2::/48` and others), 6to4 `2002::/16` and the
+  documentation prefix `3fff::/20` (RFC 9637). No schema or public API change.
+
+## 0.6.2 - 2026-12-10
+
+- Describe an uploaded Android package (`application/vnd.android.package-archive`)
+  as `<sha256>.apk` in its blob descriptor instead of `<sha256>.bin`. zsp
+  compares the descriptor URL with the one it expects and refused the upload.
+  Serving is unchanged: any suffix after the hash still resolves, so URLs
+  issued as `.bin` keep working. No schema or public API change.
+- Move `serde_json` to 1.0.157 in the lockfile for RUSTSEC-2026-0659, -0649
+  and -0650.
+
+## 0.6.1 - 2026-11-17
+
+- Serve owner-declared HTML, XML and `+xml` types (including SVG and XHTML)
+  as opaque attachments, and add `nosniff` to every successful blob response.
+  File extensions cannot override this policy. Stored bytes, MIME declarations,
+  hashes, descriptors, HEAD and byte ranges remain compatible; passive owner
+  media retains its MIME type for playback. No schema or public API change.
+
+## 0.6.0 - 2026-11-10
+
+- Move to `rusqlite` 0.41.1 and its bundled SQLite 3.54 for RUSTSEC-2026-0459.
+  SQLite before 3.54.0 can return uninitialised page-cache memory when a
+  database is opened together with a `-wal` file whose page size differs.
+- `StoreError::Database` carries `rusqlite::Error`, so this release is
+  breaking: a consumer that also links `rusqlite` must move to 0.41 in the
+  same change, since a build links only one bundled SQLite.
+- The minimum supported Rust version is now 1.89, as `rusqlite` 0.41 requires.
+- No schema or wire-format change; schema 6 remains in use and existing
+  stores open without migration.
+
 ## 0.5.3 - 2026-11-05
 
 - Treat a blob whose local file is already missing as removed when reaping
