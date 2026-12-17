@@ -997,9 +997,9 @@ dependencies = [
 
 [[package]]
 name = "nostr"
-version = "0.45.7"
+version = "0.45.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7a55567533eb00df5a6e2855f229e2092f593ab67c97aff7521fdfe55cf0383"
+checksum = "24661f1410996fddb841e4f341415336107d66ddb6d221f4f68a6433639c8fcc"
 dependencies = [
  "base64 0.22.1",
  "bech32",
